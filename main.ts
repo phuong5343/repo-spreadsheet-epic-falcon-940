@@ -36,7 +36,7 @@ const EV={l:(q,s)=>s.push(q[1]),r:(q,s)=>s.push(V(q[1],q[2])),R:(q,s)=>s.push(eV
 const ev=c=>{let s=[];for(let q of c)EV[q[0]](q,s);return s[0]??0};
 const d2=f=>{let o=[];for(let n of f.a)if('rRG'.includes(n[0]))for(let y of Q)if(y.c>=n[1]&&y.c<=(n[3]??n[1])&&y.r>=n[2]&&y.r<=(n[4]??n[2]))o.push(y);return o};
 const run=s=>{M={};Q=[];
-for(let l of s.split('\n')){let[a,b='']=l.split('\t'),c=a.charCodeAt(0)-64,r=a.slice(1),x={c,r,h:a,f:b[0]=='='};
+for(let l of s.split('\n')){let[a,b='']=l.split('\t'),c=a.charCodeAt(0)-64,r=+a.slice(1),x={c,r,h:a,f:b[0]=='='};
 if(x.f){x.a=(C=[],t=L(b.slice(1)),i=0,pE(0),C);Q.push(x)}else x.v=b[0]=="'"?b.slice(1):b=='TRUE'?true:b=='FALSE'?false:/^-?\d+(\.\d+)?$/.test(b)?+b:b;
 M[r<<5|c]=x}
 for(let f of Q){let q=d2(f);while(q.length){let x=q.pop();if(x===f){f.w=eC;break}if(x.g!=f){x.g=f;q.push(...d2(x))}}}
